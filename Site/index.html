@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080f24">
+  <title>Turfquake — 7-on-7 Arcade Football</title>
+  <meta name="description" content="Play free 7-on-7 arcade football in your browser. Bring up to four local players, take on the bots, or fight for the Quake Bowl in Career.">
+  <link rel="canonical" href="https://nearbycoder.github.io/turfquake/">
+  <meta property="og:title" content="Turfquake • 7-on-7 Arcade Football">
+  <meta property="og:description" content="Pick your squad. Break a tackle. Keep hitting for three seconds after the whistle.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nearbycoder.github.io/turfquake/">
+  <meta property="og:image" content="https://nearbycoder.github.io/turfquake/art/share.jpg">
+  <meta property="og:image:alt" content="The Turfquake logo and Motor City Nitro's number 27 evading a tackle.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="art/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="art/icon-192.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="art/cover.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="art/turfquake.png">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/BarlowCondensed-BlackItalic.woff2" crossorigin>
+  <script type="module" src="main.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 2.5v19L22 12Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pad" viewBox="0 0 32 28"><path d="M15.5 6C12 6 11 4 8 4 4.5 4 2 11 1.5 19c-.2 4.5 3.5 6.5 7 2.5l3-3.5h9l3 3.5c3.5 4 7.2 2 7-2.5C30 11 27.5 4 24 4c-3 0-4 2-8.5 2ZM6 12h7m-3.5-3.5v7M21 13h.2m3-3h.2"/></symbol>
+    <symbol id="crowd" viewBox="0 0 32 28"><circle cx="12" cy="8" r="5"/><path d="M2 25v-3c0-8 20-8 20 0v3M21 3a5 5 0 0 1 0 10m3 4q6 1 6 6v2"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 1H22L13 10H21L4 24 9 14H3Z"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 32 28"><rect x="1" y="5" width="30" height="18" rx="2"/><path d="M6 10h.2m5 0h.2m5 0h.2m5 0h.2m5 0h.2M6 14h.2m5 0h.2m5 0h.2m5 0h.2m5 0h.2M10 18h12"/></symbol>
+    <symbol id="touch" viewBox="0 0 32 28"><rect x="2" y="4" width="28" height="20" rx="3"/><path d="M25.5 12v4M9 14h6m-3-3v6m7-5 1 1"/></symbol>
+    <symbol id="hub" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.8 11.8 0 0 0-3.74 23c.59.11.81-.25.81-.57 0-.28-.02-1.02-.02-2.01-3.29.71-3.99-1.58-3.99-1.58-.53-1.37-1.31-1.73-1.31-1.73-1.07-.73.08-.72.08-.72 1.19.09 1.81 1.22 1.81 1.22 1.05 1.8 2.76 1.28 3.43.98.11-.76.41-1.28.75-1.58-2.63-.3-5.39-1.31-5.39-5.83 0-1.29.46-2.35 1.22-3.18-.12-.3-.53-1.5.12-3.14 0 0 1-.32 3.25 1.22A11.5 11.5 0 0 1 12 6.2a11 11 0 0 1 2.96.4c2.26-1.54 3.25-1.22 3.25-1.22.65 1.64.24 2.84.12 3.14a4.6 4.6 0 0 1 1.22 3.18c0 4.53-2.77 5.53-5.41 5.82.43.37.81 1.09.81 2.2l-.01 3.21c0 .32.21.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#game">Skip to gameplay</a>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Turfquake home"><img src="art/bolt.svg" width="52" height="34" alt=""><img src="art/word.svg" width="147" height="26" alt="Turfquake"></a>
+      <div class="links" id="links">
+        <a href="#game">Gameplay</a>
+        <a href="#teams">Teams</a>
+        <a href="#controls">Controls</a>
+        <a class="small-only" href="#downloads">Downloads</a>
+        <a class="source" href="https://github.com/nearbycoder/turfquake" target="_blank" rel="noopener"><svg><use href="#hub"/></svg>GitHub<svg class="ext"><use href="#ext"/></svg></a>
+      </div>
+      <a class="mini" href="#downloads"><svg><use href="#download"/></svg>Download</a>
+      <a class="mobile-play" href="play/"><svg><use href="#play"/></svg>Play</a>
+      <button id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Turfquake">
+      <img class="cover" src="art/cover.webp" width="1774" height="887" fetchpriority="high" alt="">
+      <div class="wrap">
+        <div class="start">
+          <h1><img alt="Turfquake" src="art/turfquake.png" width="1528" height="864"></h1>
+          <p>7-on-7 arcade football. Four local players.<br>Three seconds of chaos after the whistle.</p>
+          <div class="actions">
+            <a class="cta" href="play/"><svg><use href="#play"/></svg>Play free</a>
+            <a class="watch" data-trailer href="art/turfquake.mp4"><span><svg><use href="#play"/></svg></span>Watch trailer</a>
+          </div>
+          <div class="instant">Plays in your browser <b>•</b> No install needed</div>
+        </div>
+      </div>
+    </section>
+    <section class="modes" id="game">
+      <div class="wrap two">
+        <div class="mode-copy">
+          <div class="eyebrow"><i></i> Game modes</div>
+          <h2>Pick your <em>play.</em></h2>
+          <div class="tabs modes-tabs" role="tablist" aria-label="Game modes">
+            <button role="tab" aria-selected="true" aria-controls="mode" id="m-0">Quick play</button>
+            <button role="tab" aria-selected="false" aria-controls="mode" id="m-1" tabindex="-1">Career</button>
+            <button role="tab" aria-selected="false" aria-controls="mode" id="m-2" tabindex="-1">Practice</button>
+          </div>
+          <div role="tabpanel" id="mode" aria-labelledby="m-0">
+            <p>Jump into a game solo or bring three friends. Join either side whenever you want. Leave mid-drive and a bot takes over.</p>
+            <p>When the whistle blows, you get <strong>three seconds of Aftershock.</strong> Every extra hit charges your team’s next burst of Overdrive.</p>
+          </div>
+        </div>
+        <figure class="monitor">
+          <button type="button" data-enlarge aria-label="Enlarge gameplay screenshot">
+            <img id="mode-shot" src="art/ready.webp" width="1360" height="765" loading="lazy" alt="The Nitro line up against the Surge with routes drawn on the turf.">
+            <span aria-hidden="true"><svg><use href="#ext"/></svg></span>
+          </button>
+          <figcaption><span>Quick play</span> <b> / </b> In-game footage</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="teams" class="teams">
+      <div class="wrap team-stage">
+        <div class="team-title">
+          <div class="eyebrow"><i></i> The league</div>
+          <h2>Choose your <em>crew.</em></h2>
+        </div>
+        <div class="tabs logos" role="tablist" aria-label="Team lineup">
+          <button id="team-0" role="tab" aria-selected="true" aria-controls="team"><img src="art/club-0.svg" alt="Nitro"></button>
+          <button id="team-1" role="tab" aria-selected="false" tabindex="-1" aria-controls="team"><img src="art/club-1.svg" alt="Surge"></button>
+          <button id="team-2" role="tab" aria-selected="false" tabindex="-1" aria-controls="team"><img src="art/club-2.svg" alt="Fangs"></button>
+          <button id="team-3" role="tab" aria-selected="false" tabindex="-1" aria-controls="team"><img src="art/club-3.svg" alt="Aces"></button>
+          <button id="team-4" role="tab" aria-selected="false" tabindex="-1" aria-controls="team"><img src="art/club-4.svg" alt="Anvils"></button>
+          <button id="team-5" role="tab" aria-selected="false" tabindex="-1" aria-controls="team"><img src="art/club-5.svg" alt="Howl"></button>
+          <button id="team-6" role="tab" aria-selected="false" tabindex="-1" aria-controls="team"><img src="art/club-6.svg" alt="Razors"></button>
+          <button id="team-7" role="tab" aria-selected="false" tabindex="-1" aria-controls="team"><img src="art/club-7.svg" alt="Havoc"></button>
+        </div>
+        <div id="team" role="tabpanel" aria-labelledby="team-0">
+          <div class="team-visual">
+            <img id="crest" src="art/club-0.svg" width="200" height="200" alt="">
+            <img id="athlete" src="art/athlete-0.webp" width="870" height="870" loading="lazy" alt="">
+          </div>
+          <div class="team-copy">
+            <h3><span id="city">Motor City</span> <span id="club">Nitro</span></h3>
+            <p id="trait">Fast off the snap</p>
+            <dl class="ratings">
+              <div><dt>Speed</dt><dd><i style="--value:90%"></i><b>9</b></dd></div>
+              <div><dt>Power</dt><dd><i style="--value:80%"></i><b>8</b></dd></div>
+              <div><dt>Hands</dt><dd><i style="--value:70%"></i><b>7</b></dd></div>
+            </dl>
+            <div class="stadium">Home field <span id="stadium">The Furnace</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="controls" class="controls">
+      <div class="wrap">
+        <div class="eyebrow"><i></i> Field manual</div>
+        <div class="guide-title">
+          <h2>How to <em>play.</em></h2>
+          <div class="tabs controls-tabs" role="tablist" aria-label="Control scheme">
+            <button role="tab" aria-selected="true" id="c-0" aria-controls="scheme"><svg><use href="#keyboard"/></svg>Keyboard</button>
+            <button role="tab" aria-selected="false" tabindex="-1" id="c-1" aria-controls="scheme"><svg><use href="#pad"/></svg>Xbox</button>
+            <button role="tab" aria-selected="false" tabindex="-1" id="c-2" aria-controls="scheme"><svg><use href="#touch"/></svg>Touch</button>
+          </div>
+        </div>
+        <div class="two guide" role="tabpanel" id="scheme" aria-labelledby="c-0">
+          <div class="map">
+            <table aria-label="Game controls">
+              <thead><tr><th>Action</th><th>WASD player</th><th>Arrow player</th></tr></thead>
+              <tbody>
+                <tr><th>Move</th><td>W A S D</td><td>Arrows</td></tr>
+                <tr><th>Snap / hit</th><td>Space</td><td>K</td></tr>
+                <tr><th>Throw left / middle / right</th><td>Q / Space / E</td><td>J / K / L</td></tr>
+                <tr><th>Turbo</th><td>Left Shift</td><td>O</td></tr>
+                <tr><th>Spin / jump</th><td>F</td><td>I</td></tr>
+                <tr><th>Switch defender</th><td>C or E</td><td>U or L</td></tr>
+                <tr><th>Join / leave</th><td>1</td><td>2</td></tr>
+                <tr><th>Pause</th><td>Esc / P</td><td>Esc / P</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="tips">
+            <img id="guide-shot" loading="lazy" src="art/pass.webp" width="1360" height="765" alt="A pass in flight toward the left receiver.">
+            <h3 id="control-heading">Mouse controls</h3>
+            <p id="control-tip">Left-click to snap, then click a receiver to pass. Hold the left button to steer with the ball. Right-click to spin or jump.</p>
+          </aside>
+        </div>
+        <p class="rule"><svg><use href="#bolt"/></svg> In Quick Play you have four downs to gain 20 yards. Score six for a touchdown, then take the extra point or go for two.</p>
+      </div>
+    </section>
+    <section class="downloads" id="downloads">
+      <div class="wrap">
+        <div class="eyebrow"><i></i> Downloads</div>
+        <h2>Take the <em>field.</em></h2>
+        <p>Play on your own device or <a class="line-link" href="play/">start a game in your browser</a>.</p>
+        <div class="platforms">
+          <a href="https://github.com/nearbycoder/turfquake/releases/download/v1.0.0/Turfquake-Windows-x64.zip"><div>Windows<small>64-bit · ZIP</small></div><svg><use href="#download"/></svg></a>
+          <a href="https://github.com/nearbycoder/turfquake/releases/download/v1.0.0/Turfquake-macOS-Universal.zip"><div>macOS<small>Apple silicon &amp; Intel · ZIP</small></div><svg><use href="#download"/></svg></a>
+          <a href="https://github.com/nearbycoder/turfquake/releases/download/v1.0.0/Turfquake-Linux-x64.tar.gz"><div>Linux<small>64-bit · TAR.GZ</small></div><svg><use href="#download"/></svg></a>
+          <a href="https://github.com/nearbycoder/turfquake/releases/download/v1.0.0/Turfquake-Android-arm64.apk"><div>Android<small>ARM64 · APK</small></div><svg><use href="#download"/></svg></a>
+          <a href="#ios" id="ios-open"><div>iPhone &amp; iPad<small>Home Screen or Xcode</small></div><svg><use href="#next"/></svg></a>
+        </div>
+        <details id="ios">
+          <summary>How do I play on iOS?</summary>
+          <p>Open the <a class="line-link" href="play/">game in Safari</a> and turn your device sideways. To keep it on your Home Screen, use Share, then Add to Home Screen. Launch the shortcut online and wait for “Ready for offline play” before disconnecting.</p>
+          <p>For the native app, download the <a class="line-link" href="https://github.com/nearbycoder/turfquake/releases/download/v1.0.0/Turfquake-iOS-Simulator-arm64.zip">Apple silicon simulator build</a> or the <a class="line-link" href="https://github.com/nearbycoder/turfquake/releases/download/v1.0.0/Turfquake-iOS-unsigned.ipa">unsigned device build</a>. Running the native version on an iPhone or iPad requires Apple signing.</p>
+        </details>
+        <a href="https://github.com/nearbycoder/turfquake/releases/tag/v1.0.0" class="release">Release notes &amp; checksums <svg><use href="#ext"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="art/bolt.svg" width="52" height="34" alt=""><img src="art/word.svg" width="147" height="26" alt="Turfquake"></a>
+      <div>Built with Angelo and Unity</div>
+      <a href="https://github.com/nearbycoder/turfquake/blob/main/LICENSE">MIT License</a>
+      <a href="https://github.com/nearbycoder/turfquake"><svg><use href="#hub"/></svg>Source code</a>
+    </div>
+  </footer>
+  <dialog id="media" aria-label="Turfquake media">
+    <button type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></svg></button>
+    <video id="film" controls playsinline preload="none" hidden aria-label="Turfquake gameplay trailer">
+      <source src="art/turfquake.mp4" type="video/mp4">
+      <track kind="captions" src="art/trailer.vtt" srclang="en" label="English">
+    </video>
+    <img id="full" alt="" hidden>
+  </dialog>
+</body>
+</html>

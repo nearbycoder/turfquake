@@ -1,0 +1,19 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.jslib text eol=lf
+# Keep Unity's serialized empty properties and the original font notices intact.
+*.meta text eol=lf -whitespace
+*.asset text eol=lf -whitespace
+*.unity text eol=lf -whitespace
+*-OFL.txt -text -whitespace
+*.bytes binary
+*.blend binary
+*.ttf binary
+*.woff2 binary
+*.wav binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.webp binary
