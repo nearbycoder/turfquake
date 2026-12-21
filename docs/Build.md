@@ -100,7 +100,9 @@ With Mono's `mcs` and `mono` on PATH, or with the pinned Unity version in the de
 npm test -- 500
 ```
 
-[The tests](../Tests) exercise ownership changes, collision timing, Overdrive, all eight tour routes, medals, and randomized full games. They check the ball spot, score, boundaries, down count and the exact 180-tick window. A seed determines the plays. Use the same match count for comparisons.
+[The tests](../Tests) exercise ownership changes, sideline and end-zone rulings, scoring, kick accuracy, contact timing, Overdrive, all eight tour routes, medals, and randomized full games. They check the ball spot, score, boundaries, down count and the exact 180-tick window. A seed determines the plays. Use the same match count for comparisons.
+
+To exercise native controller handling, close the Unity project and run `Tools/unity.sh TestControllers`. Unity creates four virtual XInput devices. The test joins four seats, chooses plays, switches defenders, runs, passes, disconnects and replaces a controller, hands the match to the bots and rejoins. This complements the browser bridge test. Check physical devices separately.
 
 ## Rebuild media
 
@@ -130,4 +132,7 @@ The last two steps require a graphics device and a closed Unity project. The tra
 npm run test:site -- https://nearbycoder.github.io/turfquake/
 npm run test:web -- https://nearbycoder.github.io/turfquake/
 npm run test:offline -- https://nearbycoder.github.io/turfquake/
+npm run test:career -- https://nearbycoder.github.io/turfquake/
 ```
+
+The offline test loads a new tab with networking disabled and plays the first snap. The career test runs a full match in real time and can take several minutes. It uses a fresh browser profile, controls the first snap and throw with the mouse, then drops the last player. After the bots finish, it enters replay, spends the team's earnings and checks that the first speed upgrade is still gold after a reload.

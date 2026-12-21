@@ -6,6 +6,7 @@ class SimulationTests
     static void Main(string[] args)
     {
         Contracts.Run();
+        Scoring.Run();
         int games = args.Length>0 ? int.Parse(args[0]) : 10;
         int[] plays = new int[8];
         int t=0, pts=0, drives=0, throws=0, caught=0, picks=0, sacks=0, yards=0, touchdowns=0, ot=0, hits=0;
