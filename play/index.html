@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>Play Turfquake · 7-on-7 Arcade Football</title>
+  <meta name="description" content="Play Turfquake in your browser. Take on the bots, join a local game with up to four players or start a career.">
+  <meta name="theme-color" content="#070f25">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="../art/icon-192.png">
+  <link rel="apple-touch-icon" href="../art/icon-192.png">
+  <link rel="manifest" href="game.webmanifest">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="player.css">
+  <link rel="preload" href="../art/turfquake.png" as="image">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="../" aria-label="Return to Turfquake home"><svg viewBox="0 0 24 24"><path d="m14 4-8 8 8 8M6 12h15"/></svg><img src="../art/word.svg" width="135" height="23" alt="Turfquake"></a>
+    <nav>
+      <a href="../#controls" rel="noopener" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 6Q7 2.5 2 5v14q5-2.5 10 1 5-3.5 10-1V5q-5-2.5-10 1v14"/></svg>Controls</a>
+      <button type="button" id="expand"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Fullscreen</button>
+    </nav>
+  </header>
+  <main>
+    <canvas id="unity-canvas" width="1440" height="810" tabindex="0" aria-label="Turfquake game. Use W and S to choose a mode and Enter to select. Press P to pause.">Turfquake requires a browser with WebGL 2 and JavaScript enabled.</canvas>
+    <section id="loading" aria-live="polite">
+      <img src="../art/turfquake.png" alt="Turfquake" class="logo">
+      <div id="progress">
+        <div class="meter"><div id="fill"></div></div>
+        <p><span id="stage">Opening the gates</span><span id="percent">0%</span></p>
+      </div>
+      <p id="tip"></p>
+      <div id="trouble" hidden>
+        <strong>We couldn't start the game</strong>
+        <p id="reason"></p>
+        <button type="button" id="retry">Try again</button> <a href="../#downloads">Get the app</a>
+      </div>
+      <noscript>Turn on JavaScript to play Turfquake.</noscript>
+    </section>
+    <p id="offline" role="status"></p>
+    <div id="rotate">
+      <img src="../art/bolt.svg" alt="" width="110" height="75">
+      <strong>Turn your phone sideways</strong>
+      <p>Play in landscape to see the whole field.</p>
+      <a href="../">Return home</a>
+    </div>
+  </main>
+</body>
+</html>
